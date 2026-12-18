@@ -1,0 +1,47 @@
+
+<odoo>
+    <record id="invoice_impact_preview_wizard_form" model="ir.ui.view">
+        <field name="name">invoice.impact.preview.wizard.form</field>
+        <field name="model">invoice.impact.preview.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Preview Change Impact">
+                <group>
+                    <field name="move_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="current_total" readonly="1"/>
+                    <field name="proposed_total"/>
+                    <field name="difference" readonly="1"/>
+                </group>
+
+                <group string="Linked Purchase Orders">
+                    <field name="purchase_order_ids"
+                           widget="many2many_tags"
+                           readonly="1"/>
+                </group>
+
+                <group string="Linked Payments">
+                    <field name="payment_ids"
+                           widget="many2many_tags"
+                           readonly="1"/>
+                </group>
+
+                <group string="Impact Summary">
+                    <field name="impact_summary"
+                           nolabel="1"
+                           readonly="1"/>
+                </group>
+
+                <footer>
+                    <button name="action_apply_change"
+                            type="object"
+                            string="Apply Change"
+                            class="btn-primary"
+                            confirm="Are you sure you want to update this Draft vendor bill?"/>
+                    <button string="Close"
+                            special="cancel"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

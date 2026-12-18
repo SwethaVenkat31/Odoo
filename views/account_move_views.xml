@@ -1,0 +1,35 @@
+
+<odoo>
+    <record id="account_move_form_invoice_impact_preview" model="ir.ui.view">
+        <field name="name">account.move.form.invoice.impact.preview</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_preview_change_impact"
+                        type="object"
+                        string="Preview Change Impact"
+                        class="btn-primary"
+                        invisible="move_type != 'in_invoice'"/>
+            </xpath>
+        </field>
+    </record>
+    
+<record id="account_move_bill_reference_visible" model="ir.ui.view">
+    <field name="name">account.move.bill.reference.visible</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_in_invoice_tree"/>
+    <field name="arch" type="xml">
+        <xpath expr="//field[@name='name']" position="replace">
+            <field name="bill_display_number"
+                   string="Bill Number"
+                   decoration-bf="1"/>
+        </xpath>
+        <xpath expr="//field[@name='ref']" position="attributes">
+            <attribute name="optional">hide</attribute>
+        </xpath>
+    </field>
+</record>
+
+
+    </odoo>
